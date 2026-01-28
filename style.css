@@ -25,11 +25,11 @@ body {
     justify-content: center;
     align-items: center;
     
-    /* Grid Background 
+    /* Grid Background */
     background-image: 
         linear-gradient(to right, #1D546D 1px, transparent 1px),
         linear-gradient(to bottom, #1D546D 1px, transparent 1px);
-    background-size: 40px 40px; */
+    background-size: 40px 40px; 
 }
 
 /* Main Wrapper */
@@ -66,13 +66,13 @@ h1 {
 /* List Section */
 .activityList_container {
     grid-area: task;
-    /* FIX: Removed flex-grow (useless in grid) */
+    padding: 20px;
     width: 100%;
-    
-    /* FIX: Removed overflow: hidden, kept vertical scroll */
     overflow-y: auto; 
     overflow-x: hidden;
-    padding-right: 5px;
+    background-color: #0f172a;
+    border: 1px solid #4ade80;
+    border-radius: 10px;
 }
 
 /* Scrollbar Styling */
@@ -107,6 +107,7 @@ li {
 li:hover {
     background-color: rgba(255, 255, 255, 0.1);
 }
+
 
 .left-section {
     display: flex;
