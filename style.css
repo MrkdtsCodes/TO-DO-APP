@@ -1,65 +1,136 @@
+/* 1. Add a global reset for better sizing behavior */
+* {
+    box-sizing: border-box;
+}
+
 :root {
-    /* Define a modern color palette */
-    --bg-color: #0f172a;       /* Deep dark blue/slate */
-    --card-bg: #1e293b;        /* Slightly lighter slate */
-    --input-bg: #334155;       /* Input field background */
-    --text-main: #f8fafc;      /* White-ish text */
-    --text-muted: #94a3b8;     /* Gray text */
-    --accent-green: #22c55e;   /* Vibrant Green */
-    --accent-hover: #16a34a;   /* Darker Green for hover */
-    --danger: #ef4444;         /* Red for delete buttons */
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --input-bg: #334155;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-green: #22c55e;
+    --accent-hover: #16a34a;
+    --danger: #ef4444;
 }
 
 body {
     margin: 0;
     padding: 0;
     font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    background-color: var(--bg-color); /* Ensure this variable is defined, e.g., #0f172a */
+    background-color: var(--bg-color);
     color: var(--text-main);
     height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    box-sizing: border-box;
-
-    /* --- THE FIX --- */
+    
+    /* Grid Background 
     background-image: 
         linear-gradient(to right, #1D546D 1px, transparent 1px),
         linear-gradient(to bottom, #1D546D 1px, transparent 1px);
-    
-    /* You MUST define the size of the grid squares */
-    background-size: 40px 40px; 
+    background-size: 40px 40px; */
 }
-
-
 
 /* Main Wrapper */
 main {
-    width: 100%;
+    /* FIX: Added max-width so it doesn't stretch across the whole desktop screen */
+    width: 90%; 
+    max-width: 600px; 
     height: 100%;
+    max-height: 90vh; /* Optional: Adds some breathing room on top/bottom */
     display: grid;
-    grid-template-rows: 100px 2fr 1fr;
+    /* Adjusted rows: Title (auto), Task List (takes remaining space), Input (auto) */
+    grid-template-rows: auto 1fr auto; 
     grid-template-areas:
                 "title"
                 "task"
                 "inputs";
-    justify-content: center;
-    align-items: center;
+    justify-content: stretch; /* Ensures children fill width */
+    row-gap: 20px; /* Adds space between grid sections */
 }
 
-h1{
+h1 {
     grid-area: title;
     margin: 0;
     text-align: center;
     font-size: 2rem;
     font-weight: 700;
     letter-spacing: 1px;
-    /* Optional: Gradient Text */
     background: linear-gradient(to right, #4ade80, #3b82f6);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    padding-bottom: 10px;
+    padding-top: 20px;
+}
+
+/* List Section */
+.activityList_container {
+    grid-area: task;
+    /* FIX: Removed flex-grow (useless in grid) */
+    width: 100%;
     
+    /* FIX: Removed overflow: hidden, kept vertical scroll */
+    overflow-y: auto; 
+    overflow-x: hidden;
+    padding-right: 5px;
+}
+
+/* Scrollbar Styling */
+.activityList_container::-webkit-scrollbar {
+    width: 6px;
+}
+.activityList_container::-webkit-scrollbar-thumb {
+    background-color: #475569;
+    border-radius: 10px;
+}
+
+#Todo_list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 12px 16px;
+    transition: background-color 0.2s;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+li:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.left-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.05rem;
+}
+
+.right-section button {
+    padding: 8px;
+    border-radius: 8px;
+    background-color: transparent;
+    border: none;
+    color: var(--danger);
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.right-section button:hover {
+    background-color: rgba(239, 68, 68, 0.2);
 }
 
 /* Input Section */
@@ -67,11 +138,12 @@ h1{
     grid-area: inputs;
     display: flex;
     gap: 10px;
-    /* Removed the red border */
+    width: 100%;
+    padding-bottom: 20px; /* Space at bottom of screen */
 }
 
 #inputbox {
-    flex-grow: 1; /* Takes available space */
+    flex-grow: 1;
     border: 2px solid transparent;
     border-radius: 12px;
     padding: 12px 16px;
@@ -106,72 +178,4 @@ h1{
 
 #submitbttn:active {
     transform: translateY(0);
-}
-
-/* List Section */
-.activityList_container {
-    grid-area: task;
-    flex-grow: 1; /* Fills remaining height */
-    overflow-y: auto; /* Allows scrolling inside the list area */
-    padding-right: 5px; /* Space for scrollbar */
-}
-
-/* Custom Scrollbar Styling */
-.activityList_container::-webkit-scrollbar {
-    width: 6px;
-}
-.activityList_container::-webkit-scrollbar-thumb {
-    background-color: #475569;
-    border-radius: 10px;
-}
-
-#Todo_list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-/* Individual List Items */
-li {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background-color: rgba(255, 255, 255, 0.05); /* Subtle transparency */
-    border-radius: 12px;
-    padding: 12px 16px;
-    transition: background-color 0.2s;
-    border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-li:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-}
-
-.left-section {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 1.05rem;
-}
-
-/* Delete/Action Buttons inside list */
-.right-section button {
-    padding: 8px;
-    border-radius: 8px;
-    background-color: transparent;
-    border: none;
-    color: var(--danger); /* Red color for delete */
-    cursor: pointer;
-    transition: background-color 0.2s;
-    font-size: 1.2rem; /* Larger icon/text */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.right-section button:hover {
-    background-color: rgba(239, 68, 68, 0.2); /* Light red background */
 }
