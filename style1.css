@@ -1,0 +1,32 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color); /* Ensure this variable is defined, e.g., #0f172a */
+    color: var(--text-main);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+
+    /* --- THE FIX --- 
+        linear-gradient(to right, #1D546D 1px, transparent 1px),
+        linear-gradient(to bottom, #1D546D 1px, transparent 1px);
+    
+    /* You MUST define the size of the grid squares 
+    background-size: 40px 40px; */
+}
+
+main{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid red;
+}
+
+.main_container{
+
+}
